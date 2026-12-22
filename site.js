@@ -46,3 +46,16 @@
     say(e);
   });
 })();
+
+// Sound toggle for film loops: they start silent (browsers only autoplay
+// muted video) and the button turns the sound on or off.
+document.querySelectorAll('.jg-sound').forEach(function (btn) {
+  var v = btn.parentElement.querySelector('video');
+  if (!v) return;
+  btn.addEventListener('click', function () {
+    v.muted = !v.muted;
+    if (!v.muted) { v.volume = 1; v.play(); }
+    btn.textContent = v.muted ? 'Sound on' : 'Sound off';
+    btn.setAttribute('aria-pressed', String(!v.muted));
+  });
+});
